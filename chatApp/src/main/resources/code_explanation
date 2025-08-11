@@ -1,0 +1,81 @@
+Bu text spring sec ve jwt config üzerine!!
+
+Neden ChatUserDetails oluşturduk?
+ - Spring sec'in UserDetails arayüzünü kullanarak, bizim kendi User modelimizi Spring'in
+ anlayacağı şekilde sarmalaması için.
+
+   buildUserDetails factory metodu, benim User nesnemden ChatUserDetails nesnesi oluşturur.
+   Böylece veri tabanındaki kullanıcıyı Spring sec'e uygun formata çevirmiş oluyorum.
+
+Neden ChatUserDetailsSeervice oluşturduk?
+ - Spring sec login sırasında UserDetailsService kullanarak kullanıcıyı veritabanından nasıl bulacağını
+ benim yerime tanımlar.
+ Yani: Kullanıcı giriş yaparken, e-mail'ine göre User verisini getir ve UserDetails objesi haline getir.
+
+   loadUserByUsername metodu, Login olurken kullanıcıdan gelen email ve User nesnesini bulur.
+   Eğer yoksa exception fırlatır. Spring bunu yakalar ve 401 hatası döner.
+   Eğer kullanıcı varsa, ChatUserDetails nesnesine çevirerek geri döner.
+
+Nasıl Çalışmakta?
+ - Kullanıcı /login endpoint'ine email/şifre gönderir.
+ - Spring sec ChatUserDetailsService içindeki loadUserByUsername(email) metodunu çağırır.
+ - Veritabanından kullanıcı çekilir
+ - ChatUserDetails objesi oluşturulur.
+ - Spring sec bu nesneye göre kullanıcıyı doğrular.
+
+
+Jwt-Utils sınfı neden kullanıldı?
+ - Token üretmek ve doğrulamak için
+
+ -jwtSecret: Token'ı imzalamak için kullanılan gizli anahtar.
+ -expirationTime: Token kaç milisaniye geçerli olsun?
+
+ getSigningKey metodu, jwtSecret stringini alır -> base64 decode eder -> HMAC SHA imzalama için anahtar
+ üretir. Token doğruluğunu kontrol etmek için bu anahtar gerekir.
+
+ generateTokenForUser metodu, giriş yapan kullanıcıyı alır. Rollerini ve email'ini toplayarak token üretir.
+ subject: email, claim: ek bilgiler(id, roller), issuedAt: Token ne zaman üretildi?, expiration: ne zaman geçersiz olacak?
+ signWith(...): İmzalama -> token'ı güvende tutmak için.
+
+ getUsernameFromToken metodu, token'ı çözer, içinden email (subject) bilgisini alır.
+ validateToken metodu, token imzası geçerli mi?, süresi dolmuş mu? bu kontrolleri yapar.
+
+
+JwtAuthEntryPoint - Yetkisiz erişim olduğunda çalışır.
+ -amaç -> kullanıcı geçerli bir token olmadan korumalı bir endpoint'e ulaşırsa bu sınıf devreye girer.
+ - 401 hatası döner(yetki yok), JSON formatında açıklayıcı bir mesaj verir.
+
+
+ AuthTokenFilter - Her istekte Token'ı kontrol eden filtre.
+ amaç -> Kullanıcının her isteğinde gelen JWT token'ı kontrol eder.
+ Eğer token geçerliyse, kullanıcının kimliğini Spring sec'e tanıtır.
+
+ doFilterInternal metodu, istekten "Authorization: Bearer <token> " header'ını alır.
+ Token geçerli mi kontrol eder.
+ Geçerliyse UserDetails nesnesini alır.
+ Spring sec'e "Bu kullanıcı artık oturum açtı" der.
+
+
+ parseJwt(...) - Authorization header'ından Bearer <token> şeklindeki token'ı ayıklar.
+
+ Genel akış--> Kullanıcı login olur -> jwt token alır.
+ her istekte Authorization: Bearer <token> header'ı gönderir.
+ AuthTokenFilter -> Token geçerli mi kontrol eder.
+ Geçerliyse -> kullanıcıyı tanır ve yetkilerini ekler.
+ Değilse -> JwtAuthEntryPoint devreye girer ve 401 döner.
+
+
+SMTP sunucusu nedir?
+ SMTP(Simple Mail Transfer Protocol), internette e-posta gönderimi için kullanılan
+ standart bir protokoldür.
+ - E-posta göndermek isteyen istemciden(benim uygulama) e-postayı alır.
+ - Hedef e-posta sunusuna iletir. (örneğin Gmail, Outlook, Yahoo).
+ - Mesajı teslim eder veya hata verirse sebebini döner.
+
+ JavaMailSender SMTP sunucusuna bağlanır.
+
+ Neden Gerçek şifre yerine uygulama şifresi kullanmak zorundayım?
+  Uygulama şifresi, Google veya benzeri servislerin, e-posta veya üçüncü parti uygulamaların(Spring uygulamam gibi)
+  kendi hesabına erişmesine izin vermek için özel olarak oluşturduğumuz tek kullanımlık şifredir.
+Eskiden yapılıyormuş normal şifreyle ancak güvenlik açısından çok riskli.
+

@@ -1,0 +1,69 @@
+.div-signup {
+  display: flex;                 /* merkeze al */
+  justify-content: center;
+  align-items: center;
+  height: 100vh;                 /* tam ekran yüksekliği */
+  background-color: #f0f2f5;     /* açık gri zemin */
+}
+
+.form-signup {
+  background-color: white;       /* beyaz kutu */
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* yumuşak gölge */
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;                      /* elemanlar arası boşluk */
+}
+
+.header-signup {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 5px #6c63ff33;
+}
+
+.button-signup {
+  background-color: #6c63ff;
+  color: white;
+  padding: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button-signup:hover {
+  background-color: #4b44cc;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.login-link a {
+  color: #6c63ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,77 @@
+/* Sayfa ortalama ve arka plan */
+.div-login {
+  display: flex;                /* içeriği yatayda hizalamak için */
+  justify-content: center;      /* yatayda ortala */
+  align-items: center;          /* dikeyde ortala */
+  height: 100vh;                /* tam ekran yüksekliği */
+  background-color: #f2f2f2;    /* açık gri arka plan */
+}
+
+/* Kart görünümü - form konteyneri */
+.login-card {
+  background-color: white;          /* beyaz arka plan */
+  padding: 30px;                    /* iç boşluk */
+  border-radius: 10px;              /* köşeleri yuvarlat */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* hafif gölge */
+  width: 350px;                     /* sabit genişlik */
+  display: flex;                    /* dikey düzen */
+  flex-direction: column;
+  gap: 15px;                        /* elemanlar arası boşluk */
+}
+
+/* Başlık */
+.login-header {
+  font-size: 24px;            /* yazı büyüklüğü */
+  font-weight: bold;          /* kalın yazı */
+  text-align: center;         /* ortala */
+  margin-bottom: 10px;        /* altta boşluk */
+}
+
+/* Ortak input stili */
+.input {
+  padding: 10px;                      /* iç boşluk */
+  border: 1px solid #ccc;            /* gri kenarlık */
+  border-radius: 5px;                /* köşeleri yuvarlat */
+  font-size: 16px;                   /* yazı boyutu */
+  outline: none;                     /* tıkladığında kenarlık efektini kaldır */
+}
+
+.input:focus {
+  border-color: #6c63ff;             /* tıklanınca morumsu kenarlık */
+  box-shadow: 0 0 5px #6c63ff33;     /* hafif mor gölge */
+}
+
+/* Giriş butonu */
+.login-button {
+  background-color: #6c63ff;         /* mor arka plan */
+  color: white;                      /* beyaz yazı */
+  padding: 10px;
+  border: none;                      /* kenarlık yok */
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;                   /* hover'da el işareti */
+  transition: background-color 0.3s; /* geçiş efekti */
+}
+
+.login-button:hover {
+  background-color: #574b90;         /* koyu mor tonuna geçiş */
+}
+
+
+
+
+.sign-up-link {
+  text-align: center;       /* ortala */
+  font-size: 14px;          /* küçük yazı */
+  margin-top: 10px;         /* butonla araya boşluk */
+}
+
+.sign-up-link a {
+  color: #6c63ff;           /* mor renk */
+  text-decoration: none;    /* altı çizili olmasın */
+  font-weight: bold;
+}
+
+.sign-up-link a:hover {
+  text-decoration: underline; /* üzerine gelince altını çiz */
+}
